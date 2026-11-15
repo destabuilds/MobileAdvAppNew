@@ -1,4 +1,4 @@
-package com.example.mobileadvapp.ui
+package com.example.mobileadvappnew.ui.main
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -8,13 +8,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mobileadvappnew.data.local.Student
 import com.example.mobileadvappnew.databinding.ItemStudentBinding
 
-class StudentAdapter(
-    private val onItemClick: (Student) -> Unit
-) : ListAdapter<Student, StudentAdapter.StudentViewHolder>(DiffCallback) {
-
+class StudentAdapter(private val onItemClick: (Student) -> Unit) : ListAdapter<Student, StudentAdapter.StudentViewHolder>(DiffCallback) {
     class StudentViewHolder(private val binding: ItemStudentBinding) :
         RecyclerView.ViewHolder(binding.root) {
-
         fun bind(student: Student, onItemClick: (Student) -> Unit) {
             binding.tvName.text = student.name
             binding.tvNim.text = "NIM: ${student.nim}"
@@ -23,7 +19,8 @@ class StudentAdapter(
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StudentViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int):
+            StudentViewHolder {
         val binding = ItemStudentBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,

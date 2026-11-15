@@ -1,33 +1,20 @@
-package com.example.mobileadvappnew.ui
+package com.example.mobileadvappnew.ui.main
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.mobileadvappnew.data.local.AppDatabase
 import com.example.mobileadvappnew.data.local.Student
-import com.example.mobileadvappnew.data.local.StudentDao
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-class StudentViewModel(private val studentDao: StudentDao) : ViewModel() {
+class StudentViewModel(application: Application) : AndroidViewModel(application) {
 
-    // Aliran data StateFlow dari Room Database ke UI
-    val allStudents: StateFlow<List<Student>> = studentDao.getAllStudents()
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
-        )
+    private val dao = AppDatabase.getDatabase(application).studentDao()
 
-    // Fungsi untuk menambah data mahasiswa
-    fun insertStudent(name: String, nim: String, studyProgram: String) {
-        viewModelScope.launch {
-            val student = Student(
-                name = name,
-                nim = nim,
-                studyProgram = studyProgram
-            )
-            studentDao.insertStudent(student)
-        }
+    val allStudents: Flow<List<Student>> = dao.getAllStudents()
+
+    fun insert(student: Student) = viewModelScope.launch {
+        dao.insertStudent(student)
     }
 }

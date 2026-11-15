@@ -17,14 +17,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".MainActivity" />
+        <activity android:name=".ui.main.MainActivity" />
         <activity android:name=".ui.main.SettingsActivity" />
-        <activity
-            android:name=".ui.main.CourseActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.main.StudentActivity"
-            android:exported="false" />
+        <activity android:name=".ui.main.CourseActivity" android:exported="false" />
+        <activity android:name=".ui.main.StudentActivity" android:exported="false" />
     </application>
 
 </manifest>

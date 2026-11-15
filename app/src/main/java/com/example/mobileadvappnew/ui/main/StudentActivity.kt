@@ -8,9 +8,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.mobileadvapp.ui.StudentAdapter
+import com.example.mobileadvappnew.data.local.Student
 import com.example.mobileadvappnew.databinding.ActivityStudentBinding
-import com.example.mobileadvappnew.ui.StudentViewModel
 import kotlinx.coroutines.launch
 
 class StudentActivity : AppCompatActivity() {
@@ -25,52 +24,54 @@ class StudentActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupRecyclerView()
-        setupListeners()
         observeStudentList()
+        setupSaveButton()
     }
 
     private fun setupRecyclerView() {
         studentAdapter = StudentAdapter { student ->
             Toast.makeText(
                 this,
-                "Diklik: ${student.name} (${student.nim})",
+                "Detail: ${student.name} (NIM ${student.nim}) - ${student.studyProgram}",
                 Toast.LENGTH_SHORT
             ).show()
         }
-
         binding.rvStudents.apply {
             layoutManager = LinearLayoutManager(this@StudentActivity)
             adapter = studentAdapter
         }
     }
 
-    private fun setupListeners() {
-        binding.btnSaveStudent.setOnClickListener {
-            val nim = binding.etNim.text.toString().trim()
-            val name = binding.etName.text.toString().trim()
-            val prodi = binding.etStudyProgram.text.toString().trim()
-
-            if (nim.isNotEmpty() && name.isNotEmpty() && prodi.isNotEmpty()) {
-                // Panggil langsung variabel string-nya (bukan memasukkan objek Student)
-                studentViewModel.insertStudent(name, nim, prodi)
-
-                // Bersihkan input
-                binding.etNim.text?.clear()
-                binding.etName.text?.clear()
-                binding.etStudyProgram.text?.clear()
-            } else {
-                Toast.makeText(this, "Harap isi semua field", Toast.LENGTH_SHORT).show()
+    private fun observeStudentList() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                studentViewModel.allStudents.collect { list ->
+                    studentAdapter.submitList(list) {
+                        binding.rvStudents.scrollToPosition(0)
+                    }
+                }
             }
         }
     }
 
-    private fun observeStudentList() {
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                studentViewModel.allStudents.collect { studentList ->
-                    studentAdapter.submitList(studentList)
-                }
+    private fun setupSaveButton() {
+        binding.btnSave.setOnClickListener {
+            val name = binding.etName.text.toString().trim()
+            val nim = binding.etNim.text.toString().trim()
+            val program = binding.etStudyProgram.text.toString().trim()
+
+            if (name.isEmpty() || nim.isEmpty() || program.isEmpty()) {
+                Toast.makeText(this, "Semua field harus diisi", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
+
+            studentViewModel.insert(
+                Student(name = name, nim = nim, studyProgram = program)
+            )
+
+            binding.etName.text.clear()
+            binding.etNim.text.clear()
+            binding.etStudyProgram.text.clear()
         }
     }
 }

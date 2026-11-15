@@ -1,4 +1,4 @@
-package com.example.mobileadvappnew
+package com.example.mobileadvappnew.ui.main
 
 import android.content.Intent
 import android.os.Bundle
@@ -7,16 +7,12 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import com.example.mobileadvappnew.ui.main.CourseActivity
-import com.example.mobileadvappnew.ui.main.StudentActivity
+import com.example.mobileadvappnew.R
 import com.example.mobileadvappnew.data.local.AppDatabase
 import com.example.mobileadvappnew.data.local.Course
 import com.example.mobileadvappnew.data.local.SettingPreferences
 import com.example.mobileadvappnew.data.local.dataStore
 import com.example.mobileadvappnew.ui.LoginActivity
-import com.example.mobileadvappnew.ui.main.SettingViewModel
-import com.example.mobileadvappnew.ui.main.SettingsActivity
-import com.example.mobileadvappnew.ui.main.ViewModelFactory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 

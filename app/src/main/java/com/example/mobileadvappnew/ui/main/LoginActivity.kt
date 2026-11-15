@@ -8,7 +8,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.ViewModelProvider
-import com.example.mobileadvappnew.MainActivity
+import com.example.mobileadvappnew.ui.main.MainActivity
 import com.example.mobileadvappnew.R
 import com.example.mobileadvappnew.data.local.SettingPreferences
 import com.example.mobileadvappnew.data.local.dataStore

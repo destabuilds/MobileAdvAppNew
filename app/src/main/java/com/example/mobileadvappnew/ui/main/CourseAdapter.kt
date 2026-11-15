@@ -1,4 +1,4 @@
-package com.example.mobileadvapp.ui
+package com.example.mobileadvappnew.ui.main
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -9,7 +9,7 @@ import com.example.mobileadvappnew.data.local.Course
 import com.example.mobileadvappnew.databinding.ItemCourseBinding
 
 class CourseAdapter(
-    private val onItemClick: (Course) -> Unit
+    private val onItemClick: (Course) -> Unit          // Task 2
 ) : ListAdapter<Course, CourseAdapter.CourseViewHolder>(DiffCallback) {
 
     class CourseViewHolder(private val binding: ItemCourseBinding) :
@@ -19,18 +19,14 @@ class CourseAdapter(
             binding.tvCourseName.text = course.courseName
             binding.tvCourseCode.text = course.courseCode
             binding.tvCredits.text = "SKS: ${course.credits}"
-            binding.tvLecturerName.text = "Dosen: ${course.lecturerName}"
-
-            // Event Click Item List (Tugas 2)
+            binding.tvLecturer.text = "Dosen: ${course.lecturerName}"
             binding.root.setOnClickListener { onItemClick(course) }
         }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CourseViewHolder {
         val binding = ItemCourseBinding.inflate(
-            LayoutInflater.from(parent.context),
-            parent,
-            false
+            LayoutInflater.from(parent.context), parent, false
         )
         return CourseViewHolder(binding)
     }
@@ -40,12 +36,10 @@ class CourseAdapter(
     }
 
     companion object DiffCallback : DiffUtil.ItemCallback<Course>() {
-        override fun areItemsTheSame(oldItem: Course, newItem: Course): Boolean {
-            return oldItem.id == newItem.id
-        }
+        override fun areItemsTheSame(oldItem: Course, newItem: Course) =
+            oldItem.id == newItem.id
 
-        override fun areContentsTheSame(oldItem: Course, newItem: Course): Boolean {
-            return oldItem == newItem
-        }
+        override fun areContentsTheSame(oldItem: Course, newItem: Course) =
+            oldItem == newItem
     }
 }

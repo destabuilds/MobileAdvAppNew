@@ -1,34 +1,20 @@
-package com.example.mobileadvappnew.ui
+package com.example.mobileadvappnew.ui.main
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.mobileadvappnew.data.local.AppDatabase
 import com.example.mobileadvappnew.data.local.Course
-import com.example.mobileadvappnew.data.local.CourseDao
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-class CourseViewModel(private val courseDao: CourseDao) : ViewModel() {
+class CourseViewModel(application: Application) : AndroidViewModel(application) {
 
-    // 1. Properti StateFlow untuk mengambil data mata kuliah
-    val allCourses: StateFlow<List<Course>> = courseDao.getAllCourses()
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
-        )
+    private val dao = AppDatabase.getDatabase(application).courseDao()
 
-    // 2. Fungsi untuk menambah data mata kuliah baru ke Room Database
-    fun insertCourse(code: String, name: String, credits: Int, lecturer: String) {
-        viewModelScope.launch {
-            val course = Course(
-                courseCode = code,
-                courseName = name,
-                credits = credits,
-                lecturerName = lecturer
-            )
-            courseDao.insertCourse(course)
-        }
+    val allCourses: Flow<List<Course>> = dao.getAllCourses()
+
+    fun insert(course: Course) = viewModelScope.launch {
+        dao.insertCourse(course)
     }
 }
