@@ -47,6 +47,8 @@ android {
 // Blok dependencies: Mendaftarkan pustaka/library eksternal yang dibutuhkan untuk runtime maupun testing
 dependencies {
 
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.navigation:navigation-fragment-ktx:2.8.0")
     implementation("androidx.navigation:navigation-ui-ktx:2.8.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")

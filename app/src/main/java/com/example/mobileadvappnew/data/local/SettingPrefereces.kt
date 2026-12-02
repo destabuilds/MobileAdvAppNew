@@ -13,9 +13,20 @@ import kotlinx.coroutines.flow.map
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
 class SettingPreferences private constructor(private val dataStore: DataStore<Preferences>) {
+    private val PROFILE_IMAGE_KEY = stringPreferencesKey("profile_image_uri")
     private val THEME_KEY = booleanPreferencesKey("theme_setting")
     private val USER_TOKEN_KEY = stringPreferencesKey("user_token")
     private val USER_NAME_KEY = stringPreferencesKey("user_name")
+    fun getProfileImageUri(): Flow<String?> {
+        return dataStore.data.map { preferences ->
+            preferences[PROFILE_IMAGE_KEY]
+        }
+    }
+    suspend fun saveProfileImageUri(uriString: String) {
+        dataStore.edit { preferences ->
+            preferences[PROFILE_IMAGE_KEY] = uriString
+        }
+    }
     fun getThemeSetting(): Flow<Boolean> {
         return dataStore.data.map { preferences ->
             preferences[THEME_KEY] ?: false
