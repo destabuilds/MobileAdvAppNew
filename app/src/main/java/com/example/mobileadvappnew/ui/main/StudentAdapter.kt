@@ -19,6 +19,10 @@ class StudentAdapter(private val onItemClick: (Student) -> Unit) : ListAdapter<S
         }
     }
 
+    fun getStudentAt(position: Int): Student {
+        return currentList[position]
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int):
             StudentViewHolder {
         val binding = ItemStudentBinding.inflate(

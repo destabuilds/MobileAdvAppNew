@@ -17,4 +17,16 @@ class CourseViewModel(application: Application) : AndroidViewModel(application) 
     fun insert(course: Course) = viewModelScope.launch {
         dao.insertCourse(course)
     }
+
+    fun updateCourse(course: Course) {
+        viewModelScope.launch {
+            dao.updateCourse(course)
+        }
+    }
+
+    fun deleteCourse(course: Course) {
+        viewModelScope.launch {
+            dao.deleteCourse(course)
+        }
+    }
 }

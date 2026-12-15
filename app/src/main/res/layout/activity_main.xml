@@ -1,74 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="@color/bg_screen"
+    android:fillViewport="true">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Home Screen"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:layout_marginTop="32dp" />
-
-    <TextView
-        android:id="@+id/tvWelcome"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Selamat Datang!"
-        android:textSize="16sp"
-        android:layout_marginTop="16dp" />
-
-    <TextView
-        android:id="@+id/tvToken"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Token Sesi: -"
-        android:textSize="14sp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="32dp" />
-
-    <Button
-        android:id="@+id/btnCategory"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Lihat Kategori Produk" />
+        android:orientation="vertical">
 
-    <Button
-        android:id="@+id/btnMK"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Kelola Mata Kuliah (Room DB)"
-        android:layout_marginTop="8dp" />
+        <!-- Header Dashboard -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_header_dashboard"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="32dp"
+            android:paddingBottom="28dp">
 
-    <Button
-        android:id="@+id/btnMahasiswa"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Kelola Mahasiswa (Room DB)"
-        android:layout_marginTop="8dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Home Screen"
+                android:textColor="#C7D2FE"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/btnImage"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Pilih Gambar"
-        android:layout_marginTop="8dp" />
+            <TextView
+                android:id="@+id/tvWelcome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Selamat Datang!"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/btnSettings"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Pengaturan Tema"
-        android:layout_marginTop="8dp" />
+            <!-- Badge Token Sesi -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_token_badge"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp">
 
-    <Button
-        android:id="@+id/btnLogout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Logout &amp; Hapus Sesi"
-        android:layout_marginTop="8dp" />
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@android:drawable/ic_lock_idle_lock"
+                    app:tint="#FFFFFF" />
 
-</LinearLayout>
+                <TextView
+                    android:id="@+id/tvToken"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Token Sesi: -"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Kontainer Menu Utama -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="Menu Utama"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- 1. Lihat Kategori Produk -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCategory"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_login"
+                android:drawableStart="@android:drawable/ic_menu_sort_by_size"
+                android:drawablePadding="14dp"
+                android:drawableTint="#3F51B5"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Lihat Kategori Produk"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- 2. Kelola Mata Kuliah -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnMK"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_login"
+                android:drawableStart="@android:drawable/ic_menu_agenda"
+                android:drawablePadding="14dp"
+                android:drawableTint="#3F51B5"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Kelola Mata Kuliah (Room DB)"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- 3. Kelola Mahasiswa -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnMahasiswa"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_login"
+                android:drawableStart="@android:drawable/ic_menu_myplaces"
+                android:drawablePadding="14dp"
+                android:drawableTint="#3F51B5"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Kelola Mahasiswa (Room DB)"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- 4. Pilih Gambar -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnImage"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_login"
+                android:drawableStart="@android:drawable/ic_menu_gallery"
+                android:drawablePadding="14dp"
+                android:drawableTint="#3F51B5"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Pilih Gambar"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- 5. Pengaturan Tema -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSettings"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/bg_card_login"
+                android:drawableStart="@android:drawable/ic_menu_preferences"
+                android:drawablePadding="14dp"
+                android:drawableTint="#3F51B5"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Pengaturan Tema"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- 6. Logout & Hapus Sesi -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_button_logout"
+                android:drawableStart="@android:drawable/ic_lock_power_off"
+                android:drawablePadding="8dp"
+                android:drawableTint="#DC2626"
+                android:gravity="center"
+                android:paddingHorizontal="20dp"
+                android:text="Logout &amp; Hapus Sesi"
+                android:textAllCaps="false"
+                android:textColor="#DC2626"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

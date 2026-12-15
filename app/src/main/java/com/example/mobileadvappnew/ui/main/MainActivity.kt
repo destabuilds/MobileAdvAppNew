@@ -24,17 +24,17 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        lifecycleScope.launch(Dispatchers.IO) {
-            val db = AppDatabase.getDatabase(applicationContext)
-            db.courseDao().insertCourse(
-                Course(
-                    courseCode = "IF123",
-                    courseName = "Pemrograman Mobile Lanjut",
-                    credits = 4,
-                    lecturerName = "Tim Dosen"
-                )
-            )
-        }
+//        lifecycleScope.launch(Dispatchers.IO) {
+//            val db = AppDatabase.getDatabase(applicationContext)
+//            db.courseDao().insertCourse(
+//                Course(
+//                    courseCode = "IF123",
+//                    courseName = "Pemrograman Mobile Lanjut",
+//                    credits = 4,
+//                    lecturerName = "Tim Dosen"
+//                )
+//            )
+//        }
 
         val pref = SettingPreferences.getInstance(applicationContext.dataStore)
         viewModel = ViewModelProvider(this, ViewModelFactory(pref))[SettingViewModel::class.java]

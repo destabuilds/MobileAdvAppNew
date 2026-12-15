@@ -1,3 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Warna Adaptif Mode Gelap -->
+    <color name="bg_screen">#0F172A</color>
+    <color name="bg_card">#1E293B</color>
+    <color name="bg_input">#334155</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
 </resources>

@@ -9,10 +9,10 @@ import com.example.mobileadvappnew.data.local.Course
 import com.example.mobileadvappnew.databinding.ItemCourseBinding
 
 class CourseAdapter(
-    private val onItemClick: (Course) -> Unit          // Task 2
+    private val onItemClick: (Course) -> Unit
 ) : ListAdapter<Course, CourseAdapter.CourseViewHolder>(DiffCallback) {
 
-    class CourseViewHolder(private val binding: ItemCourseBinding) :
+    inner class CourseViewHolder(private val binding: ItemCourseBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(course: Course, onItemClick: (Course) -> Unit) {
@@ -22,6 +22,10 @@ class CourseAdapter(
             binding.tvLecturer.text = "Dosen: ${course.lecturerName}"
             binding.root.setOnClickListener { onItemClick(course) }
         }
+    }
+
+    fun getCourseAt(position: Int): Course {
+        return currentList[position]
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CourseViewHolder {
