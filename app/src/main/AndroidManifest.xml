@@ -22,6 +22,7 @@
         <activity android:name=".ui.main.CourseActivity" android:exported="false" />
         <activity android:name=".ui.main.StudentActivity" android:exported="false" />
         <activity android:name=".ui.main.ImageActivity" android:exported="false" />
+        <activity android:name=".ui.main.WorkerActivity" android:exported="false" />
     </application>
 
 </manifest>
