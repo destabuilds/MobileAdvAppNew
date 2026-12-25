@@ -46,6 +46,7 @@ class MainActivity : AppCompatActivity() {
         val btnSettings = findViewById<Button>(R.id.btnSettings)
         val btnLogout = findViewById<Button>(R.id.btnLogout)
         val btnImage = findViewById<Button>(R.id.btnImage)
+        val btnSimmulasi = findViewById<Button>(R.id.btnSimulasi)
 
         viewModel.getUserSession().observe(this) { session ->
             val token = session.first
@@ -73,6 +74,10 @@ class MainActivity : AppCompatActivity() {
         }
         btnImage.setOnClickListener {
             startActivity(Intent(this, ImageActivity::class.java))
+        }
+
+        btnSimmulasi.setOnClickListener {
+            startActivity(Intent(this, AsyncActivity::class.java))
         }
 
         // Feature Logout (Tugas 3)

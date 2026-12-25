@@ -47,6 +47,8 @@ android {
 // Blok dependencies: Mendaftarkan pustaka/library eksternal yang dibutuhkan untuk runtime maupun testing
 dependencies {
 
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("androidx.activity:activity-ktx:1.9.3")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.navigation:navigation-fragment-ktx:2.8.0")
