@@ -11,7 +11,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header Dashboard -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -39,7 +38,6 @@
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
-            <!-- Badge Token Sesi -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -69,7 +67,6 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Kontainer Menu Utama -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -85,7 +82,6 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <!-- 1. Lihat Kategori Produk -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnCategory"
                 android:layout_width="match_parent"
@@ -104,7 +100,6 @@
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <!-- 2. Kelola Mata Kuliah -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnMK"
                 android:layout_width="match_parent"
@@ -123,7 +118,6 @@
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <!-- 3. Kelola Mahasiswa -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnMahasiswa"
                 android:layout_width="match_parent"
@@ -142,7 +136,6 @@
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <!-- 4. Pilih Gambar -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnImage"
                 android:layout_width="match_parent"
@@ -161,7 +154,6 @@
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <!-- 5. Pemrosesan Asinkron -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnSimulasi"
                 android:layout_width="match_parent"
@@ -180,7 +172,24 @@
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <!-- 6. Pengaturan Tema -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnWorker"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_login"
+                android:drawableStart="@android:drawable/ic_menu_edit"
+                android:drawablePadding="14dp"
+                android:drawableTint="#3F51B5"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Background Task"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnSettings"
                 android:layout_width="match_parent"
@@ -201,7 +210,6 @@
 
 
 
-            <!-- 7. Logout & Hapus Sesi -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
