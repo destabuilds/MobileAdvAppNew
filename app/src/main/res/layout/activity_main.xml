@@ -191,6 +191,24 @@
                 android:textStyle="bold" />
 
             <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnRestful"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_login"
+                android:drawableStart="@android:drawable/ic_menu_view"
+                android:drawablePadding="14dp"
+                android:drawableTint="#3F51B5"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="RESTful API (Retrofit &amp; Network)"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnSettings"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
